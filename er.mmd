@@ -1,0 +1,34 @@
+erDiagram
+    PERSON ||--|| STUDENT : "is a"
+    STUDENT ||--o{ ENROLLMENT : "has"
+    COURSE ||--o{ ENROLLMENT : "has"
+    
+    PERSON {
+        int id PK
+        string firstName
+        string lastName
+        string email
+    }
+
+    STUDENT {
+        int id PK
+        int personId FK
+        string batch
+        boolean active
+    }
+    
+    COURSE {
+        int id PK
+        string courseName
+        string description
+        int durationInWeeks
+        boolean active
+    }
+    
+    ENROLLMENT {
+        int id PK
+        int studentId FK
+        int courseId FK
+        date enrollmentDate
+        string status
+    }
