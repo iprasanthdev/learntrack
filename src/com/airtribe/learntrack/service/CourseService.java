@@ -6,8 +6,10 @@ import com.airtribe.learntrack.repository.CourseRepository;
 import com.airtribe.learntrack.util.IdGenerator;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 public class CourseService {
+    private static final Logger LOGGER = Logger.getLogger(CourseService.class.getName());
     private final CourseRepository courseRepository;
 
     public CourseService(CourseRepository courseRepository) {
@@ -18,7 +20,7 @@ public class CourseService {
         int id = IdGenerator.getNextCourseId();
         Course course = new Course(id, courseName, description, durationInWeeks);
         courseRepository.save(course);
-        System.out.println("Course added successfully: " + courseName);
+        LOGGER.info("Course added successfully: " + courseName);
     }
 
     public List<Course> getAllCourses() {
@@ -33,6 +35,6 @@ public class CourseService {
     public void setCourseActiveStatus(int id, boolean active) throws EntityNotFoundException {
         Course course = findCourseById(id);
         course.setActive(active);
-        System.out.println("Course " + course.getCourseName() + " active status set to " + active);
+        LOGGER.info("Course " + course.getCourseName() + " active status set to " + active);
     }
 }

@@ -1,7 +1,9 @@
 package com.airtribe.learntrack.repository;
 
 import com.airtribe.learntrack.entity.Course;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -13,10 +15,10 @@ public class CourseRepository {
     }
 
     public List<Course> findAll() {
-        return new ArrayList<>(courses);
+        return Collections.unmodifiableList(courses);
     }
 
-    public Optional<Course> findById(int id) {
+    public Optional<Course> findById(Integer id) {
         return courses.stream()
                 .filter(c -> c.getId() == id)
                 .findFirst();

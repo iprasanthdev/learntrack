@@ -1,7 +1,7 @@
 package com.airtribe.learntrack.entity;
 
 public class Person {
-    private int id;
+    private Integer id;
     private String firstName;
     private String lastName;
     private String email;
@@ -9,18 +9,18 @@ public class Person {
     public Person() {
     }
 
-    public Person(int id, String firstName, String lastName, String email) {
+    public Person(Integer id, String firstName, String lastName, String email) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
         this.email = email;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Integer id) {
         this.id = id;
     }
 
@@ -45,6 +45,9 @@ public class Person {
     }
 
     public void setEmail(String email) {
+        if (email != null && !email.trim().isEmpty() && !email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            throw new IllegalArgumentException("Invalid email format");
+        }
         this.email = email;
     }
 

@@ -7,8 +7,10 @@ import com.airtribe.learntrack.repository.EnrollmentRepository;
 import com.airtribe.learntrack.util.IdGenerator;
 
 import java.util.List;
+import java.util.logging.Logger;
 
 public class EnrollmentService {
+    private static final Logger LOGGER = Logger.getLogger(EnrollmentService.class.getName());
     private final EnrollmentRepository enrollmentRepository;
 
     public EnrollmentService(EnrollmentRepository enrollmentRepository) {
@@ -17,9 +19,9 @@ public class EnrollmentService {
 
     public void enrollStudent(int studentId, int courseId) {
         int id = IdGenerator.getNextEnrollmentId();
-        Enrollment enrollment = new Enrollment(id, studentId, courseId);
+        Enrollment enrollment = new Enrollment(id, studentId, courseId, java.time.LocalDate.now(), EnrollmentStatus.ACTIVE);
         enrollmentRepository.save(enrollment);
-        System.out.println("Student " + studentId + " successfully enrolled in Course " + courseId + "!");
+        LOGGER.info("Student " + studentId + " successfully enrolled in Course " + courseId + "!");
     }
 
     public List<Enrollment> getEnrollmentsForStudent(int studentId) {
@@ -34,6 +36,7 @@ public class EnrollmentService {
     public void updateEnrollmentStatus(int id, EnrollmentStatus status) throws EntityNotFoundException {
         Enrollment e = findEnrollmentById(id);
         e.setStatus(status);
-        System.out.println("Enrollment " + id + " status updated to " + status);
+        enrollmentRepository.save(e);
+        LOGGER.info("Enrollment " + id + " status updated to " + status);
     }
 }

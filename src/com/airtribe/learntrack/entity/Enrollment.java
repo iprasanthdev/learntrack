@@ -1,24 +1,24 @@
 package com.airtribe.learntrack.entity;
 
 import com.airtribe.learntrack.enums.EnrollmentStatus;
-import java.util.Date;
+import java.time.LocalDate;
 
 public class Enrollment {
     private int id;
     private int studentId;
     private int courseId;
-    private Date enrollmentDate;
+    private LocalDate enrollmentDate;
     private EnrollmentStatus status;
 
     public Enrollment() {
     }
 
-    public Enrollment(int id, int studentId, int courseId) {
+    public Enrollment(int id, int studentId, int courseId, LocalDate enrollmentDate, EnrollmentStatus status) {
         this.id = id;
         this.studentId = studentId;
         this.courseId = courseId;
-        this.enrollmentDate = new Date();
-        this.status = EnrollmentStatus.ACTIVE;
+        this.enrollmentDate = enrollmentDate;
+        this.status = status;
     }
 
     public int getId() {
@@ -45,11 +45,11 @@ public class Enrollment {
         this.courseId = courseId;
     }
 
-    public Date getEnrollmentDate() {
+    public LocalDate getEnrollmentDate() {
         return enrollmentDate;
     }
 
-    public void setEnrollmentDate(Date enrollmentDate) {
+    public void setEnrollmentDate(LocalDate enrollmentDate) {
         this.enrollmentDate = enrollmentDate;
     }
 

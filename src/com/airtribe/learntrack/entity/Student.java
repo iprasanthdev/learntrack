@@ -11,16 +11,16 @@ public class Student extends Person {
     }
 
     // Parameterized constructor including email
-    public Student(int id, String firstName, String lastName, String email, String batch) {
+    public Student(Integer id, String firstName, String lastName, String email, String batch) {
         super(id, firstName, lastName, email);
-        this.batch = batch;
+        setBatch(batch);
         this.active = true;
     }
 
     // Parameterized constructor without email (Constructor overloading example)
-    public Student(int id, String firstName, String lastName, String batch) {
+    public Student(Integer id, String firstName, String lastName, String batch) {
         super(id, firstName, lastName, null);
-        this.batch = batch;
+        setBatch(batch);
         this.active = true;
     }
 
@@ -29,6 +29,9 @@ public class Student extends Person {
     }
 
     public void setBatch(String batch) {
+        if (batch == null || batch.trim().isEmpty()) {
+            throw new IllegalArgumentException("Batch cannot be null or empty");
+        }
         this.batch = batch;
     }
 
@@ -43,7 +46,8 @@ public class Student extends Person {
     // Overriding a method from Person
     @Override
     public String getDisplayName() {
-        return super.getDisplayName() + " (Student - Batch: " + this.batch + ")";
+        String displayBatch = this.batch != null ? this.batch : "N/A";
+        return super.getDisplayName() + " (Student - Batch: " + displayBatch + ")";
     }
 
     @Override
